@@ -25,6 +25,11 @@ public class Player : MonoBehaviour
     public TMP_Text Text_meat;
     public TMP_Text gameOverText;
 
+    public AudioSource audioSource;
+    public AudioClip fruit;
+    public AudioClip barril;
+    public AudioClip jumpclip;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -60,6 +65,7 @@ public class Player : MonoBehaviour
         
         if(Input.GetButtonDown("Jump") && isGrounded)
         {
+            audioSource.PlayOneShot(jumpclip);
             Rb2D.linearVelocity = new Vector2(Rb2D.linearVelocity.x, jumpForce);
         }
         animator.SetFloat("Speed", Mathf.Abs(move));
@@ -75,6 +81,7 @@ public class Player : MonoBehaviour
     {
         if(collision.transform.CompareTag("berry"))
         {
+            audioSource.PlayOneShot(fruit);
             Destroy(collision.gameObject);
             berrycount++;
             Text_berry.text = berrycount.ToString();
@@ -82,6 +89,7 @@ public class Player : MonoBehaviour
         
         if(collision.transform.CompareTag("meat"))
         {
+            audioSource.PlayOneShot(fruit);
             Destroy(collision.gameObject);
             meatCount++;
             Text_meat.text = meatCount.ToString();
@@ -114,6 +122,7 @@ public class Player : MonoBehaviour
 
         if(collision.transform.CompareTag("barril"))
         {
+            audioSource.PlayOneShot(barril);
             Vector2 knockbackDir= (Rb2D.position - (Vector2)collision.transform.position).normalized;
             Rb2D.linearVelocity = Vector2.zero;
             Rb2D.AddForce(knockbackDir * 3, ForceMode2D.Impulse);
